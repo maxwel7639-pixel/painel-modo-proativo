@@ -1,0 +1,562 @@
+/*
+ * Tema do Modo Proativo. Fonte única: protótipo aprovado "modo editor"
+ * (direção "Claro e calmo").
+ * Uma cor de destaque (azul), sem laranja, roxo, vidro ou emoji. Espaço em múltiplos de 8.
+ * Texto azul só sobre branco (4,7:1). Sobre #F5F5F7 o azul cai para 4,3:1: não usar.
+ *
+ * Dois temas, escolha da pessoa e salva no aparelho:
+ * claro/branco (o aprovado) e escuro/cinza, como na área de membros.
+ * Escuro aqui é cinza (#2C2C2E de fundo, cartões #3A3A3C), nunca preto.
+ * No cinza o azul de texto clareia (#66B0FF) para não apagar sobre o cartão;
+ * o azul de fundo de botão continua #0071E3, com texto branco legível.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-fundo: #f5f5f7;
+  --color-cartao: #ffffff;
+  --color-borda: #d2d2d7;
+  --color-texto: #1d1d1f;
+  --color-texto-2: #515154;
+  --color-azul: #0071e3;
+  --color-azul-escuro: #0062c4;
+  --color-verde: #1e7d3a;
+  --color-verde-fundo: #e8f5ec;
+  --color-cinza-chip: #ededf0;
+  --color-erro: #b42318;
+  --radius-raio: 12px;
+}
+
+:root {
+  /* Visual claro aprovado é o único tema: "only light" impede o navegador
+     de escurecer a página sozinho no modo escuro do aparelho. */
+  color-scheme: only light;
+  /* Tokens semânticos que a casca do Muse lê na raiz do Space
+     (.hatch-space-root usa background: var(--bg) e color: var(--text)).
+     Sem eles, o modo escuro da casca injeta fundo preto e texto claro,
+     que somem sobre os cartões brancos. Valores = claro aprovado. */
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --text: #1d1d1f;
+  --dim: #515154;
+  --border: #d2d2d7;
+  --accent: #0071e3;
+  --on-accent: #ffffff;
+  --radius: 12px;
+  --fundo: #f5f5f7;
+  --cartao: #ffffff;
+  --borda: #d2d2d7;
+  --texto: #1d1d1f;
+  --texto-2: #515154;
+  --azul: #0071e3;
+  --azul-escuro: #0062c4;
+  --verde: #1e7d3a;
+  --verde-fundo: #e8f5ec;
+  --cinza-chip: #ededf0;
+  --erro: #b42318;
+  --alerta: #7a4a00;
+  --alerta-fundo: #fff3d6;
+  --nao: #8b1e14;
+  --nao-fundo: #fdecea;
+  --raio: 12px;
+  --azul-texto: #0071e3;
+  --azul-fundo: #e9f2fe;
+  --pontos: #d2d2d7;
+  --menu-ativo-fundo: #1d1d1f;
+  --menu-ativo-texto: #ffffff;
+}
+
+/* Tema escuro/cinza: mesmos nomes de token, valores cinza. Vale só dentro
+   do .app com data-tema="cinza"; o claro continua sendo o padrão. */
+.app[data-tema="cinza"] {
+  color-scheme: dark;
+  --bg: #2c2c2e;
+  --surface: #3a3a3c;
+  --text: #f5f5f7;
+  --dim: #c7c7cc;
+  --border: #545458;
+  --accent: #0071e3;
+  --on-accent: #ffffff;
+  --fundo: #2c2c2e;
+  --cartao: #3a3a3c;
+  --borda: #545458;
+  --texto: #f5f5f7;
+  --texto-2: #c7c7cc;
+  --azul: #0071e3;
+  --azul-escuro: #0062c4;
+  --azul-texto: #66b0ff;
+  --azul-fundo: #24344d;
+  --verde: #30d158;
+  --verde-fundo: #1e3d27;
+  --cinza-chip: #48484a;
+  --erro: #ff6961;
+  --alerta: #ffd60a;
+  --alerta-fundo: #4a3a1e;
+  --nao: #ff9d94;
+  --nao-fundo: #4a2422;
+  --pontos: #48484a;
+  --menu-ativo-fundo: #0071e3;
+  --menu-ativo-texto: #ffffff;
+}
+
+/* No cinza, a página inteira acompanha: sem isto, rolar além do fim ou
+   a barra do navegador mostravam o fundo claro atrás do painel cinza. */
+html:has(.app[data-tema="cinza"]) { color-scheme: dark; }
+body:has(.app[data-tema="cinza"]) {
+  background-color: #2c2c2e;
+  background-image: radial-gradient(#48484a 1px, transparent 1.2px);
+}
+
+/* A raiz da casca acompanha o tema escolhido, para o fundo cinza cobrir
+   a tela inteira e o texto herdado não apagar. */
+.hatch-space-root[data-hatch-space-root]:has(.app[data-tema="cinza"]) {
+  --bg: #2c2c2e;
+  --surface: #3a3a3c;
+  --text: #f5f5f7;
+  --dim: #c7c7cc;
+  --border: #545458;
+  --accent: #0071e3;
+  --on-accent: #ffffff;
+  background-color: #2c2c2e !important;
+  color: #f5f5f7 !important;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--texto);
+  background-color: var(--fundo);
+  background-image: radial-gradient(var(--pontos) 1px, transparent 1.2px);
+  background-size: 20px 20px;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { color: var(--texto); }
+
+/* A casca pode pôr --bg/--text escuros no próprio elemento raiz quando o
+   Muse está em modo escuro; sem travar aqui, o fundo preto dela cobre o
+   body e o texto herdado fica claro. O painel é claro por aprovação. */
+.hatch-space-root[data-hatch-space-root] {
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --text: #1d1d1f;
+  --dim: #515154;
+  --border: #d2d2d7;
+  --accent: #0071e3;
+  --on-accent: #ffffff;
+  background-color: var(--fundo) !important;
+  color: var(--texto) !important;
+  color-scheme: only light;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+
+:focus-visible { outline: 3px solid var(--azul-texto); outline-offset: 2px; border-radius: 6px; }
+button:disabled, input:disabled, select:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- Estrutura: lateral recolhível + conteúdo ----------
+   No computador a barra fica recolhida numa faixa de 64px (logo e
+   ícones) e abre para 240px, por cima do conteúdo, quando o cursor passa
+   nela. Foco de teclado dentro dela também
+   abre. Sem cursor (toque em tela larga) ela fica aberta, senão não há
+   como abrir. No celular (quebra de 760px) ela vira barra do topo. */
+.app {
+  display: grid; grid-template-columns: 64px minmax(0, 1fr); min-height: 100dvh;
+  /* Fundo e texto próprios, sem depender de herança do body/raiz. */
+  background-color: var(--fundo);
+  background-image: radial-gradient(var(--pontos) 1px, transparent 1.2px);
+  background-size: 20px 20px;
+  color: var(--texto);
+}
+
+.lateral {
+  position: sticky; top: 0; height: 100dvh; width: 64px; z-index: 20;
+}
+.lateral-conteudo {
+  width: 64px; height: 100%; padding: 24px 8px;
+  display: flex; flex-direction: column; gap: 24px;
+  background: var(--cartao); border-right: 1px solid var(--borda);
+  overflow: hidden; white-space: nowrap;
+  transition: width .18s ease, padding .18s ease, box-shadow .18s ease;
+}
+/* Aberta: cresce por cima do conteúdo (a grade continua com 64px,
+   então nada do painel pula de lugar). */
+.lateral:hover .lateral-conteudo,
+.lateral:focus-within .lateral-conteudo {
+  width: 240px; padding: 24px 16px;
+  box-shadow: 16px 0 32px rgba(0, 0, 0, .14);
+}
+.marca { display: flex; align-items: center; gap: 8px; padding: 0 6px; font-weight: 700; font-size: 15px; color: var(--texto); }
+.lateral:hover .marca, .lateral:focus-within .marca { padding: 0 8px; }
+/* flex: none para o nome oculto não espremer o logo na faixa recolhida. */
+.marca img { width: 36px; height: 36px; flex: none; border-radius: 8px; object-fit: cover; }
+.menu { display: flex; flex-direction: column; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.menu a {
+  display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
+  border-radius: 8px; color: var(--texto-2); text-decoration: none; font-weight: 500;
+  transition: background-color .15s, color .15s, padding .18s ease;
+}
+/* Recolhida, o ícone fica no centro da faixa e o texto é cortado pela
+   borda; aberta, volta o respiro normal do menu. */
+.lateral:hover .menu a, .lateral:focus-within .menu a { padding: 0 8px; }
+/* Recolhida é só logo + ícones: nenhum fragmento de texto na faixa. */
+.marca-nome, .menu-rotulo, .menu .contagem, .conta {
+  opacity: 0; visibility: hidden;
+  transition: opacity .12s ease, visibility .12s;
+}
+.lateral:hover .marca-nome, .lateral:focus-within .marca-nome,
+.lateral:hover .menu-rotulo, .lateral:focus-within .menu-rotulo,
+.lateral:hover .menu .contagem, .lateral:focus-within .menu .contagem,
+.lateral:hover .conta, .lateral:focus-within .conta {
+  opacity: 1; visibility: visible; transition-delay: .06s;
+}
+.menu a:hover, .menu a[aria-current="page"] { background: var(--fundo); color: var(--texto); }
+.menu svg { width: 20px; height: 20px; flex: none; }
+.menu .contagem { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--texto-2); }
+.conta { margin-top: auto; border-top: 1px solid var(--borda); padding: 16px 8px 0; font-size: 13px; color: var(--texto-2); }
+.conta strong { display: block; color: var(--texto); font-size: 15px; font-weight: 600; }
+
+.principal { padding: 32px 40px 48px; max-width: 1440px; width: 100%; }
+
+.topo { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.topo h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+.topo .sub { color: var(--texto-2); margin-top: 4px; }
+.topo .sub::first-letter { text-transform: uppercase; }
+
+/* ---------- Botões ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 16px; border-radius: 10px; font-weight: 600; font-size: 15px;
+  border: 1px solid transparent; cursor: pointer; white-space: nowrap;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+.btn-primario { background: var(--azul); color: #fff; }
+.btn-primario:hover:not(:disabled) { background: var(--azul-escuro); }
+.btn-secundario { background: var(--cartao); border-color: var(--borda); color: var(--azul-texto); }
+.btn-secundario:hover:not(:disabled) { border-color: var(--azul-texto); }
+.btn-discreto { background: var(--cartao); color: var(--texto-2); }
+.btn-discreto:hover:not(:disabled) { color: var(--texto); background: var(--fundo); }
+.btn-perigo { background: var(--cartao); color: var(--erro); }
+.btn-pequeno { min-height: 36px; padding: 0 12px; font-size: 13px; }
+.acoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.topo-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+/* Escolha de tema: Claro / Cinza, salva no aparelho. */
+.tema-controle {
+  display: inline-flex; gap: 4px; padding: 4px;
+  background: var(--cartao); border: 1px solid var(--borda); border-radius: 10px;
+}
+.tema-controle button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 36px; padding: 0 12px; border: 0; border-radius: 7px;
+  background: transparent; color: var(--texto-2);
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  transition: background-color .15s, color .15s;
+}
+.tema-controle button svg { width: 16px; height: 16px; flex: none; }
+.tema-controle button:hover { color: var(--texto); }
+.tema-controle button[aria-pressed="true"] { background: var(--cinza-chip); color: var(--texto); }
+
+/* ---------- Abas Freelas / Instagram ----------
+   A taxa do topo é só dos freelas; Instagram tem aba própria.
+   Controle segmentado, mesmo desenho da escolha de tema. */
+.abas {
+  display: flex; gap: 4px; padding: 4px; margin-bottom: 24px;
+  background: var(--cartao); border: 1px solid var(--borda); border-radius: 12px;
+}
+.abas button {
+  flex: 1; min-height: 52px; padding: 6px 12px; border: 0; border-radius: 9px;
+  background: transparent; color: var(--texto-2);
+  font-size: 15px; font-weight: 600; cursor: pointer; text-align: center;
+  transition: background-color .15s, color .15s;
+}
+.abas button:hover { color: var(--texto); }
+.abas button[aria-selected="true"] { background: var(--cinza-chip); color: var(--texto); }
+.abas .abas-nota {
+  display: block; font-size: 12px; font-weight: 500; color: var(--texto-2); margin-top: 2px;
+}
+
+/* ---------- Perfis do Instagram ---------- */
+.perfis { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.perfil .bloco-cabeca h2 { font-size: 17px; }
+
+/* Linhas de detalhe (plataforma de freela, perfil do Instagram) */
+.detalhes { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; }
+.detalhes li { padding: 12px 0; border-top: 1px solid var(--borda); }
+.detalhes li:first-child { border-top: 0; padding-top: 0; }
+.detalhe-cabeca {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px;
+}
+.detalhe-cabeca strong { color: var(--texto); font-weight: 600; }
+
+/* ---------- Números do topo ---------- */
+.numeros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+.numero { background: var(--cartao); border: 1px solid var(--borda); border-radius: var(--raio); padding: 16px 24px; }
+.numero .rotulo { font-size: 13px; color: var(--texto-2); font-weight: 500; }
+.numero .valor { font-size: 32px; font-weight: 700; line-height: 1.2; margin-top: 4px; font-variant-numeric: tabular-nums; color: var(--texto); }
+.numero .nota { font-size: 13px; color: var(--texto-2); margin-top: 4px; font-variant-numeric: tabular-nums; }
+
+/* ---------- Grade e blocos ---------- */
+.grade { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; align-items: start; }
+.coluna { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+
+.bloco { background: var(--cartao); border: 1px solid var(--borda); border-radius: var(--raio); scroll-margin-top: 24px; }
+.bloco-cabeca {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 16px 24px; border-bottom: 1px solid var(--borda);
+}
+.bloco-cabeca h2 { font-size: 17px; font-weight: 600; }
+.bloco-cabeca .lado { font-size: 13px; color: var(--texto-2); font-variant-numeric: tabular-nums; }
+.bloco-corpo { padding: 16px 24px; }
+
+.item { padding: 24px; border-bottom: 1px solid var(--borda); }
+.item:last-child { border-bottom: 0; }
+.item h3 { font-size: 15px; font-weight: 600; line-height: 1.4; }
+.item-cabeca { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px; }
+
+.linha { padding: 12px 24px; border-bottom: 1px solid var(--borda); }
+.linha:last-child { border-bottom: 0; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 999px;
+  font-size: 13px; font-weight: 500; background: var(--cinza-chip); color: var(--texto-2); white-space: nowrap;
+}
+.chip-ok { background: var(--verde-fundo); color: var(--verde); }
+.chip-forte { background: var(--cinza-chip); color: var(--texto); }
+
+.rascunho { background: var(--fundo); border-radius: 8px; padding: 16px; margin-top: 16px; color: var(--texto); }
+.rascunho .quem { display: block; font-size: 13px; font-weight: 600; color: var(--texto-2); margin-bottom: 4px; }
+.regra { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--texto-2); margin-top: 16px; }
+.regra svg { width: 16px; height: 16px; flex: none; }
+.pequeno { font-size: 13px; color: var(--texto-2); }
+
+/* ---------- Análise em linguagem simples ----------
+   Veredito grande no topo do cartão, porquê em frases curtas, quanto
+   cobrar e o que fazer agora lado a lado (empilha no celular). */
+.veredito {
+  margin-top: 16px; padding: 16px; border-radius: 10px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.veredito strong { font-size: 20px; font-weight: 700; line-height: 1.25; }
+.veredito span { font-size: 14px; }
+.veredito-ok { background: var(--verde-fundo); color: var(--verde); }
+.veredito-alerta { background: var(--alerta-fundo); color: var(--alerta); }
+.veredito-nao { background: var(--nao-fundo); color: var(--nao); }
+.veredito-neutro { background: var(--fundo); color: var(--texto); }
+.veredito-neutro span { color: var(--texto-2); }
+/* Situação da proposta ("Foi enviada" / "Ainda NÃO foi enviada"):
+   azul calmo = está no caminho (agendada, preparando, esperando
+   resposta); verde = já saiu; âmbar = ainda não saiu e precisa agir. */
+.veredito-espera { background: var(--azul-fundo); color: var(--azul-texto); }
+.situacao-linha { margin-top: 12px; font-weight: 700; color: var(--texto); }
+/* Aviso de situação do pipeline: uma linha curta, não um bloco grande.
+   O veredito grande continua só no cartão de
+   decisão, onde ele é a resposta principal. */
+.veredito.situacao {
+  flex-direction: row; flex-wrap: wrap; align-items: baseline;
+  gap: 2px 6px; padding: 10px 12px; margin-top: 12px;
+}
+.veredito.situacao strong { font-size: 15px; }
+.veredito.situacao span { font-size: 14px; }
+/* Conferir: dois botões lado a lado, "Conferir projeto" (o usuário abre)
+   e "Confere pra mim" (o agente confere). No celular dividem a linha. */
+.conferir-acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.conferir-acoes .btn { flex: 1 1 160px; min-height: 52px; }
+.simples-secao { margin-top: 16px; }
+.simples-secao h4, .fato h4 {
+  font-size: 13px; font-weight: 600; color: var(--texto-2); margin: 0 0 6px;
+}
+.simples-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.simples-lista li { position: relative; padding-left: 16px; line-height: 1.5; }
+.simples-lista li::before {
+  content: ""; position: absolute; left: 2px; top: 10px;
+  width: 6px; height: 6px; border-radius: 999px; background: var(--texto-2);
+}
+/* Por que sim e por que não, lado a lado: verde = a favor, vermelho =
+   contra, um motivo por linha. No celular empilha, a favor primeiro. */
+.pontos-analise { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.pontos-bloco { border-radius: 10px; padding: 12px 16px; min-width: 0; }
+.pontos-bloco h5 {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 700; margin: 0 0 8px;
+}
+.pontos-bloco h5 svg { width: 16px; height: 16px; flex: none; }
+.pontos-bloco ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.pontos-bloco li { line-height: 1.5; color: var(--texto); }
+.pontos-favor { background: var(--verde-fundo); }
+.pontos-favor h5 { color: var(--verde); }
+.pontos-contra { background: var(--nao-fundo); }
+.pontos-contra h5 { color: var(--nao); }
+@media (max-width: 760px) {
+  .pontos-analise { grid-template-columns: 1fr; }
+}
+.fatos {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--borda);
+}
+.fato { min-width: 0; }
+.fato-valor { font-size: 22px; font-weight: 700; line-height: 1.25; color: var(--texto); }
+.aprovar-area { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--borda); }
+.aprovar-titulo { font-weight: 600; margin-bottom: 8px; }
+@media (max-width: 760px) {
+  .fatos { grid-template-columns: 1fr; }
+  .veredito strong { font-size: 18px; }
+  .aprovar-area .acoes .btn { flex: 1 1 auto; }
+}
+
+
+/* Barras finas (progresso e funil) */
+.barra { height: 6px; background: var(--cinza-chip); border-radius: 999px; overflow: hidden; }
+.barra > span { display: block; height: 100%; background: var(--texto-2); border-radius: 999px; transition: width .2s; }
+.barra > span.azul { background: var(--azul-texto); }
+.barra > span.verde { background: var(--verde); }
+.barra > span.apagada { background: var(--borda); }
+
+.funil { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.funil li { display: grid; grid-template-columns: 128px 1fr 24px; align-items: center; gap: 8px; font-size: 13px; }
+.funil .nome { color: var(--texto-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- Campos ---------- */
+.campo-rotulo { font-size: 13px; font-weight: 500; color: var(--texto-2); }
+.campo {
+  width: 100%; min-height: 44px; padding: 8px 12px; border-radius: 10px;
+  border: 1px solid var(--borda); background: var(--cartao); color: var(--texto);
+  transition: border-color .15s;
+}
+.campo:hover { border-color: var(--texto-2); }
+.campo:focus-visible { outline: 3px solid var(--azul-texto); outline-offset: 0; border-color: var(--azul); }
+textarea.campo { min-height: 88px; resize: vertical; }
+.filtros { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 16px 24px; border-bottom: 1px solid var(--borda); }
+
+/* Pipeline logo no topo da lista única: etapas em botões
+   com contagem, pra filtrar sem rolar até o fim da página. */
+.filtro-etapas {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  padding: 16px 24px; border-bottom: 1px solid var(--borda);
+}
+.filtro-etapas button {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 40px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--borda); background: var(--cartao);
+  color: var(--texto-2); font-size: 14px; font-weight: 600; cursor: pointer;
+  transition: background-color .15s, color .15s, border-color .15s;
+}
+.filtro-etapas button:hover { color: var(--texto); border-color: var(--texto-2); }
+.filtro-etapas button[aria-pressed="true"] {
+  background: var(--menu-ativo-fundo); color: var(--menu-ativo-texto);
+  border-color: var(--menu-ativo-fundo);
+}
+.filtro-etapas .contagem { font-size: 13px; font-weight: 700; opacity: .75; }
+@media (max-width: 760px) {
+  .filtro-etapas { padding: 12px 16px; gap: 6px; }
+  .filtro-etapas button { min-height: 38px; padding: 0 12px; font-size: 13px; }
+}
+
+.tarefa { display: flex; align-items: flex-start; gap: 8px; padding: 6px 0; }
+.tarefa label { display: flex; flex: 1; min-width: 0; align-items: flex-start; gap: 12px; min-height: 44px; padding: 4px 0; line-height: 1.45; cursor: pointer; }
+.tarefa label span { min-width: 0; }
+.tarefa input[type="checkbox"] { width: 18px; height: 18px; margin-top: 3px; flex: none; accent-color: var(--azul); }
+.feito { color: var(--texto-2); text-decoration: line-through; }
+
+.aviso { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 24px;
+  background: var(--cartao); border: 1px solid var(--erro); border-radius: var(--raio); padding: 12px 16px; color: var(--erro); font-size: 13px; }
+
+.vazio { padding: 24px; color: var(--texto-2); font-size: 15px; }
+
+.esqueleto { background: var(--cartao); border: 1px solid var(--borda); border-radius: var(--raio); animation: pulsar 1.2s ease-in-out infinite; }
+@keyframes pulsar { 50% { opacity: .55; } }
+@keyframes girar { to { transform: rotate(360deg); } }
+.girando { animation: girar .9s linear infinite; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- Quebras ---------- */
+@media (max-width: 1024px) {
+  .grade { grid-template-columns: 1fr; }
+  .perfis { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+  /* No celular a barra vira o topo, sempre visível, com logo +
+     Modo Proativo e o menu em linha rolável. */
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .lateral, .lateral nav, .principal { min-width: 0; }
+  .lateral {
+    position: sticky; top: 0; z-index: 10; height: auto; width: auto;
+    background: var(--cartao);
+    padding: 12px 16px 8px; border-bottom: 1px solid var(--borda);
+  }
+  .lateral-conteudo,
+  .lateral:hover .lateral-conteudo,
+  .lateral:focus-within .lateral-conteudo {
+    width: auto; height: auto; padding: 0; gap: 8px;
+    border-right: 0; box-shadow: none; overflow: visible; white-space: normal;
+  }
+  .marca, .lateral:hover .marca, .lateral:focus-within .marca { padding: 0; }
+  .marca-nome, .menu-rotulo, .menu .contagem { opacity: 1; visibility: visible; }
+  .marca img { width: 32px; height: 32px; }
+  .menu { flex-direction: row; overflow-x: auto; scrollbar-width: none; gap: 8px; }
+  .menu::-webkit-scrollbar { display: none; }
+  .menu a,
+  .lateral:hover .menu a,
+  .lateral:focus-within .menu a { min-height: 40px; padding: 0 16px; border-radius: 999px; white-space: nowrap; background: var(--fundo); }
+  .menu a[aria-current="page"] { background: var(--menu-ativo-fundo); color: var(--menu-ativo-texto); }
+  .menu a[aria-current="page"] .contagem { color: var(--menu-ativo-texto); }
+  .menu svg { display: none; }
+  .menu .contagem { margin-left: 4px; }
+  .conta { display: none; }
+  .principal { padding: 24px 16px 40px; }
+  .topo h1 { font-size: 24px; }
+  .topo-acoes { width: 100%; }
+  .topo-acoes .tema-controle { flex: 1; }
+  .topo-acoes .tema-controle button { flex: 1; min-height: 40px; }
+  .topo-acoes .btn-primario { flex: 1; }
+  /* Quatro cartões em 2x2 no celular: em coluna única o placar empurrava
+     a pipeline pra baixo da dobra. */
+  .numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .numero { padding: 12px; }
+  .numero .valor { font-size: clamp(18px, 5.2vw, 24px); white-space: nowrap; }
+  .numero .rotulo, .numero .nota { font-size: 12px; }
+  .bloco-cabeca, .linha, .bloco-corpo, .filtros { padding-left: 16px; padding-right: 16px; }
+  .item { padding: 16px; }
+  .funil li { grid-template-columns: 112px 1fr 24px; }
+}
+
+/* Tela larga sem cursor (toque): não há passar o cursor, então a barra
+   fica aberta de vez em vez de presa recolhida. */
+@media (hover: none) and (min-width: 761px) {
+  .app { grid-template-columns: 240px minmax(0, 1fr); }
+  .lateral { width: 240px; }
+  .lateral-conteudo { width: 240px; padding: 24px 16px; }
+  .marca { padding: 0 8px; }
+  .menu a { padding: 0 8px; }
+  .marca-nome, .menu-rotulo, .menu .contagem, .conta { opacity: 1; visibility: visible; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* Checagem sim/não do rascunho: marca + pergunta + detalhe, Sim/Não do dono */
+.checagem-resumo { margin: 0 0 8px; font-weight: 600; color: var(--texto); }
+.checagem-lista { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 12px; }
+.checagem-lista li { display: flex; align-items: flex-start; gap: 8px; color: var(--texto); }
+.checagem-marca { flex: none; width: 20px; text-align: center; font-weight: 700; color: var(--texto-2); }
+.checagem-ok .checagem-marca { color: var(--verde); }
+.checagem-falhou .checagem-marca { color: var(--erro); }
+.checagem-texto { display: grid; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+.checagem-detalhe { display: block; }
+.checagem-falhou .checagem-detalhe { color: var(--erro); }
+.checagem-sim-nao { margin-top: 4px; }
+.checagem-assumo { display: flex; align-items: flex-start; gap: 8px; margin-top: 12px; font-size: 14px; color: var(--texto); cursor: pointer; }
+.checagem-assumo input { margin-top: 3px; width: 18px; height: 18px; flex: none; }

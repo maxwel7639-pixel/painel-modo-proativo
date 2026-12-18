@@ -1,0 +1,90 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1797182549965,
+      "tag": "0001_initial",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1797182549965,
+      "tag": "0002_modo_proativo_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797203245951,
+      "tag": "0003_fluxo_proativo_analise_e_envio",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1797203909314,
+      "tag": "0004_veredito_simples_e_rota_de_conferencia",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1797205809263,
+      "tag": "0005_preferencia_de_tema_do_painel",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1797216159894,
+      "tag": "0006_pontos_a_favor_e_contra_da_analise",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1797216243350,
+      "tag": "0007_sem_mudanca",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1797262339821,
+      "tag": "0008_analise_bom_ruim_conclusao_contrato",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1797303324717,
+      "tag": "0009_lista_do_dia_nota_motivo_e_rascunho",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1797349588952,
+      "tag": "0010_destaque_conferencia_e_liberacao_real",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1797352610062,
+      "tag": "0011_tarefa_atrasada_confere_sozinha",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1797353833163,
+      "tag": "0012_fila_de_envio_na_nuvem",
+      "breakpoints": true
+    }
+  ]
+}
